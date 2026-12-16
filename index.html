@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Assistant de diagnostic conseiller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,700;6..12,900&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">T</span>
+      <div><small>TERSEA × Auchan · Agent augmenté</small><h1>Assistant de diagnostic conseiller</h1></div>
+    </div>
+    <form class="ctx" id="ctx" onsubmit="return false">
+      <label>Canal<select id="canal"><option>Appel</option><option>Mail</option><option>Chat</option></select></label>
+      <label>N° de commande<input id="cde" inputmode="numeric" autocomplete="off" placeholder="ex. 200560848"></label>
+      <label>Magasin / Drive<input id="mag" autocomplete="off" placeholder="ex. Drive Englos"></label>
+      <button class="btn-light" id="reset" type="button">Nouvel appel</button>
+    </form>
+  </div>
+</header>
+
+<nav class="steps-bar" aria-label="Avancement de l'appel"><ol id="stepper"></ol></nav>
+
+<div class="layout">
+  <aside class="side panel" aria-label="Menu des motifs">
+    <div class="search">
+      <label for="q" class="sr">Rechercher une demande</label>
+      <input id="q" type="search" placeholder="Rechercher une demande… (ex. code PIN, colis)" autocomplete="off">
+    </div>
+    <div id="nav"></div>
+  </aside>
+
+  <main class="work">
+    <section class="panel sec" id="demande"></section>
+    <section class="panel sec" id="script"></section>
+  </main>
+
+  <aside class="hist panel" aria-label="Historisation Diamant">
+    <div class="ph">Historisation automatique Diamant</div>
+    <div class="fields" id="fields"></div>
+    <div id="okbar"></div>
+    <pre id="histtxt"></pre>
+    <p class="note" id="note"></p>
+    <div class="hbtns">
+      <button class="btn-ghost" id="copy" type="button">Copier</button>
+      <button class="btn" id="validate" type="button">Valider l'historisation</button>
+    </div>
+    <div class="vlist" id="vlist"></div>
+  </aside>
+</div>
+
+<footer class="foot">Démonstrateur TERSEA · Menu par grand motif et sous-motif, conforme aux rubriques de la base de connaissances. Les liens « process » ouvrent la base de connaissances Auchan (compte Google Auchan requis) · L'historique est conservé uniquement dans ce navigateur.</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
